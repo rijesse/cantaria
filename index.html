@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia Instagram — Cantaria Pedras e Granitos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone-dark: #1a1714;
+    --stone-mid: #2e2a26;
+    --stone-warm: #3d3630;
+    --gold: #b8986a;
+    --gold-light: #d4b483;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d8;
+    --text-light: #c9bfad;
+    --text-dim: #8a7d6e;
+    --accent: #9c7a4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--stone-dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px 60px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(184,152,106,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(156,122,74,0.06) 0%, transparent 50%);
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-eyebrow span {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-meta-item .label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .hero-meta-item .value {
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .hero-line {
+    position: absolute;
+    right: 60px;
+    top: 80px;
+    width: 1px;
+    height: 0;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: lineGrow 1.2s ease 1s forwards;
+  }
+
+  .hero-number {
+    position: absolute;
+    right: 80px;
+    top: 100px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    animation: fadeIn 2s ease 1s forwards;
+    opacity: 0;
+  }
+
+  /* SECTION STRUCTURE */
+  .section {
+    position: relative;
+    padding: 100px 60px;
+    z-index: 1;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 64px;
+  }
+
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: rgba(184,152,106,0.2);
+    line-height: 1;
+    min-width: 80px;
+  }
+
+  .section-title-wrap {}
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, var(--stone-warm), rgba(184,152,106,0.3), var(--stone-warm));
+    margin: 0 60px;
+    width: calc(100% - 120px);
+  }
+
+  /* SATURATED PATTERNS */
+  .patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+  }
+
+  .pattern-card {
+    background: var(--stone-mid);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+    cursor: default;
+  }
+
+  .pattern-card:hover {
+    background: var(--stone-warm);
+  }
+
+  .pattern-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .pattern-card:hover::before {
+    height: 100%;
+  }
+
+  .pattern-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: rgba(184,152,106,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .pattern-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .pattern-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  .pattern-badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 12px;
+    background: rgba(184,152,106,0.1);
+    border: 1px solid rgba(184,152,106,0.2);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* IDEAS SECTION */
+  .ideas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .idea-card {
+    background: var(--stone-mid);
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+
+  .idea-card:hover {
+    background: var(--stone-warm);
+  }
+
+  .idea-header {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    padding: 32px 40px;
+    cursor: pointer;
+    gap: 32px;
+    transition: all 0.3s ease;
+  }
+
+  .idea-index {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: rgba(184,152,106,0.2);
+    line-height: 1;
+  }
+
+  .idea-title-wrap {}
+
+  .idea-format-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid rgba(184,152,106,0.25);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .idea-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .idea-toggle {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(184,152,106,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 18px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .idea-card.open .idea-toggle {
+    transform: rotate(45deg);
+    background: rgba(184,152,106,0.1);
+  }
+
+  .idea-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .idea-card.open .idea-body {
+    max-height: 600px;
+  }
+
+  .idea-content {
+    padding: 0 40px 40px 152px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .idea-block {}
+
+  .idea-block-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .idea-block-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(184,152,106,0.15);
+  }
+
+  .idea-block-text {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.75;
+  }
+
+  .hook-box {
+    background: rgba(184,152,106,0.06);
+    border-left: 2px solid var(--gold);
+    padding: 20px 24px;
+    margin-top: 12px;
+  }
+
+  .hook-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.4;
+  }
+
+  .impact-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(184,152,106,0.08);
+    border: 1px solid rgba(184,152,106,0.2);
+    font-size: 11px;
+    color: var(--gold-light);
+    margin-top: 16px;
+  }
+
+  .impact-tag::before {
+    content: '↑';
+    font-size: 14px;
+  }
+
+  /* TABLE */
+  .summary-table-wrap {
+    overflow-x: auto;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .summary-table th {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid rgba(184,152,106,0.2);
+  }
+
+  .summary-table td {
+    padding: 18px 20px;
+    font-size: 13px;
+    color: var(--text-light);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+
+  .summary-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .summary-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: rgba(184,152,106,0.4);
+    font-weight: 300;
+    width: 60px;
+  }
+
+  .summary-table td:nth-child(2) {
+    color: var(--cream);
+    font-weight: 400;
+    font-size: 14px;
+  }
+
+  .format-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid rgba(184,152,106,0.2);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* FOOTER NOTE */
+  .strategy-note {
+    margin: 60px 0 0;
+    padding: 48px;
+    background: var(--stone-mid);
+    border-top: 2px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .strategy-note::before {
+    content: '"';
+    position: absolute;
+    right: 40px;
+    top: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 180px;
+    color: rgba(184,152,106,0.05);
+    line-height: 1;
+  }
+
+  .strategy-note .label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .strategy-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--cream);
+    max-width: 800px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--text-dim);
+  }
+
+  footer .meta {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-align: right;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes lineGrow {
+    from { height: 0; }
+    to { height: 200px; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero, .section { padding: 60px 24px; }
+    .divider { margin: 0 24px; width: calc(100% - 48px); }
+    .hero h1 { font-size: 52px; }
+    .section-header { flex-direction: column; gap: 16px; }
+    .section-number { font-size: 48px; }
+    .idea-header { grid-template-columns: 48px 1fr auto; gap: 16px; padding: 24px 20px; }
+    .idea-index { font-size: 36px; }
+    .idea-content { padding: 0 20px 32px 84px; grid-template-columns: 1fr; gap: 24px; }
+    .idea-title { font-size: 22px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .hero-meta { flex-direction: column; gap: 16px; }
+    .patterns-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-number">10</div>
+
+  <p class="hero-tag">Documento Estratégico Confidencial</p>
+
+  <div class="hero-eyebrow">
+    <span>Instagram Growth Strategy</span>
+  </div>
+
+  <h1>Cantaria<br><em>Pedras &</em><br>Granitos</h1>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Perfil</span>
+      <span class="value">@cantariapedrasegranitos</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Nicho</span>
+      <span class="value">Arquitetura de Alto Padrão</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Entregável</span>
+      <span class="value">7 Padrões + 10 Ideias Disruptivas</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Ano</span>
+      <span class="value">2026</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PADRÕES SATURADOS -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-number">01</div>
+    <div class="section-title-wrap">
+      <span class="section-label">Diagnóstico do Mercado</span>
+      <h2 class="section-title">Os 7 Padrões<br><em>Mais Saturados</em></h2>
+    </div>
+  </div>
+
+  <div class="patterns-grid">
+
+    <div class="pattern-card reveal">
+      <div class="pattern-num">01</div>
+      <div class="pattern-title">Foto de Chapa com Fundo Neutro</div>
+      <p class="pattern-desc">O clássico "granito no piso branco". Todo mundo faz. O material some na uniformidade visual do feed. Zero contexto, zero narrativa, zero diferenciação.</p>
+      <span class="pattern-badge">Saturação Crítica</span>
+    </div>
+
+    <div class="pattern-card reveal">
+      <div class="pattern-num">02</div>
+      <div class="pattern-title">Antes e Depois de Obra Genérico</div>
+      <p class="pattern-desc">Sequência padrão: ambiente feio → ambiente reformado. Funciona, mas está absolutamente saturado. Sem identidade de marca, sem história, sem engajamento real.</p>
+      <span class="pattern-badge">Alta Saturação</span>
+    </div>
+
+    <div class="pattern-card reveal">
+      <div class="pattern-num">03</div>
+      <div class="pattern-title">Tabela de Preços em Arte Estática</div>
+      <p class="pattern-desc">Post de fundo colorido + lista de preços. Comunica venda, não valor. Afasta arquitetos e designers de alto padrão que buscam parceiros, não fornecedores baratos.</p>
+      <span class="pattern-badge">Alta Saturação</span>
+    </div>
+
+    <div class="pattern-card reveal">
+      <div class="pattern-num">04</div>
+      <div class="pattern-title">Reels de Instalação em Time-lapse</div>
+      <p class="pattern-desc">Câmera rápida de pedreiro instalando granito. Não educa, não inspira, não conecta com o público profissional que especifica materiais em projetos de alto padrão.</p>
+      <span class="pattern-badge">Alta Saturação</span>
+    </div>
+
+    <div class="pattern-card reveal">
+      <div class="pattern-num">05</div>
+      <div class="pattern-title">Post de "Catálogo" com Grade de Pedras</div>
+      <p class="pattern-desc">Várias pedras enfileiradas em grid com nome e código. Visual de loja física transposto para o digital — sem alma, sem aspiração, sem desejo gerado.</p>
+      <span class="pattern-badge">Saturação Crítica</span>
+    </div>
+
+    <div class="pattern-card reveal">
+      <div class="pattern-num">06</div>
+      <div class="pattern-title">Depoimento em Print de WhatsApp</div>
+      <p class="pattern-desc">Captura de tela de conversa no Zap com "adorei ficou lindo!" Baixíssima credibilidade visual para um nicho de alto padrão. Comunica amadorismo.</p>
+      <span class="pattern-badge">Média Saturação</span>
+    </div>
+
+    <div class="pattern-card reveal">
+      <div class="pattern-num">07</div>
+      <div class="pattern-title">Chamada Direta para Orçamento</div>
+      <p class="pattern-desc">"Peça seu orçamento agora!" sem antes criar desejo, fascínio ou educação. Queima a audiência antes de aquecê-la. Abordagem transacional que repele o público premium.</p>
+      <span class="pattern-badge">Alta Saturação</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IDEIAS DISRUPTIVAS -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-number">02</div>
+    <div class="section-title-wrap">
+      <span class="section-label">Estratégia de Conteúdo</span>
+      <h2 class="section-title">10 Ideias que<br><em>Quebram Padrões</em></h2>
+    </div>
+  </div>
+
+  <div class="ideas-container">
+
+    <!-- IDEIA 01 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">01</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Reels — Série</span>
+          <div class="idea-title">A Pedra Tem Alma</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Cada pedra tem uma história geológica de milhões de anos. Mostrar a origem da pedra — onde foi extraída no Brasil, quantos milhões de anos tem — antes de revelar ela aplicada em um ambiente de luxo. A bancada não é apenas bonita: ela tem 500 milhões de anos de história.</p>
+            <div class="hook-box">
+              <p>"Essa bancada tem 500 milhões de anos. Você sabia disso?"</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Reels de 30–45s. Começa com close macro no veio da pedra, voz em off narrando a história geológica, termina com o ambiente finalizado. Posiciona a Cantaria como autoridade educacional e conecta emocionalmente o cliente ao material.</p>
+            <span class="impact-tag">Autoridade + Conexão emocional com arquitetos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 02 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">02</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Carrossel — Quiz</span>
+          <div class="idea-title">Qual Pedra Você É?</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Post carrossel que funciona como quiz de personalidade: "Você é mais Absolute Black ou Calacatta?" — associando tipos de pedra a estilos de vida, personalidades e estéticas de projeto. Cada pedra ganha um perfil de caráter único.</p>
+            <div class="hook-box">
+              <p>"Seu projeto diz muito sobre você. Qual dessas pedras é a sua?"</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Carrossel de 6–8 slides. Cada slide apresenta uma pedra + perfil de personalidade + ambiente de aplicação. Conteúdo de quiz tem altíssima taxa de salvamento e compartilhamento. Arquitetos enviam para clientes, gerando tráfego orgânico qualificado.</p>
+            <span class="impact-tag">Viralização orgânica + Compartilhamentos por arquitetos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 03 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">03</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Reels / Carrossel — Educativo</span>
+          <div class="idea-title">Erros que Arquitetos Cometem ao Especificar Pedra</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Conteúdo educativo que fala diretamente com o público profissional, expondo erros técnicos reais: especificar granito poroso em áreas úmidas sem selante, confundir quartzito com mármore, ignorar dilatação térmica em fachadas.</p>
+            <div class="hook-box">
+              <p>"3 erros que fazem o cliente culpar o arquiteto — e a culpa é da pedra errada."</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Reels de 45–60s com apresentação em câmera + texto na tela, ou carrossel educativo. Arquitetos e designers salvam e seguem contas que os fazem parecer mais inteligentes para os clientes deles. Cria relação de confiança técnica com o público B2B.</p>
+            <span class="impact-tag">Salvamentos massivos + Confiança técnica B2B</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 04 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">04</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Reels — Comparativo</span>
+          <div class="idea-title">Pedra vs. Porcelanato: A Verdade que Ninguém Quer Contar</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Mostrar o que o porcelanato não consegue replicar da pedra natural: a profundidade do veio, a temperatura ao toque, a unicidade de cada placa. Em 2026, o movimento é claro: o mercado quer o natural de verdade, não a imitação.</p>
+            <div class="hook-box">
+              <p>"O porcelanato imita. A pedra natural simplesmente é."</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Reels comparativo com câmera macro lado a lado — detalhe do veio de uma pedra real vs. porcelanato imitação. Narração em off. Gera debate, compartilhamento e posiciona a Cantaria como defensora da autenticidade — valor central do mercado de alto padrão.</p>
+            <span class="impact-tag">Debate + Posicionamento premium no segmento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 05 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">05</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Reels Cinematográfico — Série</span>
+          <div class="idea-title">A Pedra no Ambiente</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Em vez de mostrar a pedra isolada, mostrar ela no contexto do ambiente final com iluminação de alta qualidade, styling cuidadoso e trilha sofisticada. A nova arquitetura não quer apenas performar nas redes: ela quer abraçar e refletir quem habita.</p>
+            <div class="hook-box">
+              <p>"Não vendemos pedra. Vendemos a sensação de entrar nesse ambiente."</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Reels cinematográfico de 20–30s. Câmera lenta, luz natural lateral, sem texto na tela. Só a estética fala. Salva e compartilha no Stories de arquitetos e influencers de decoração. Funciona como portfólio aspiracional que atrai clientes de alto padrão organicamente.</p>
+            <span class="impact-tag">Aspiração + Compartilhamentos espontâneos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 06 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">06</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Carrossel — Macro</span>
+          <div class="idea-title">Pedra com Imperfeição: Isso Tem Valor</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Mostrar as "imperfeições" das pedras naturais — veios assimétricos, variações de cor, marcas do tempo — como características únicas e exclusivas, não como defeitos. Em 2026, tudo aquilo que antes era visto como imperfeição agora é valorizado como identidade.</p>
+            <div class="hook-box">
+              <p>"Esse veio 'assimétrico' é o que faz essa pedra custar 3x mais. Entenda."</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Carrossel com close-ups macro de veios, manchas naturais, variações de cor — cada slide explicando o que aquela característica representa geologicamente e esteticamente. Educa e eleva o nível de percepção do público leigo. Clientes que entendem o valor não regateiam no preço.</p>
+            <span class="impact-tag">Educação de valor + Elimina objeção de preço</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 07 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">07</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Reels — Humanização</span>
+          <div class="idea-title">Cantaria nos Bastidores</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Mostrar o processo de escolha, corte, polimento e entrega das pedras — humanizando a equipe e o processo artesanal. Não é "conteúdo de fábrica", é storytelling de artesanato de luxo. Cada etapa é narrada como parte de um ritual de excelência.</p>
+            <div class="hook-box">
+              <p>"Antes de chegar na sua obra, essa pedra passou por 11 etapas. Veja como."</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Reels de 60s. Narrativa em primeira pessoa de alguém da equipe guiando o espectador pelo processo, com câmera próxima e edição limpa. Constrói confiança radical. O cliente vê quem está por trás do produto. Funciona especialmente para conquistar empresas de construção.</p>
+            <span class="impact-tag">Confiança radical + Conversão B2B corporativo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 08 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">08</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Carrossel / Reels — Série Nacional</span>
+          <div class="idea-title">Pedras Brasileiras que o Mundo Quer</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Durante anos, o mercado nacional priorizou mármores importados enquanto exportava suas próprias riquezas. Agora há uma valorização consciente do que é local e autêntico. Criar série destacando pedras nacionais raras ou pouco conhecidas que estão em alta globalmente.</p>
+            <div class="hook-box">
+              <p>"Essa pedra do Brasil está nos projetos mais caros de Dubai. Por que não na sua obra?"</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Um tipo de pedra nacional por post, com onde é extraída, projetos internacionais onde foi usada e como especificar. Ativa orgulho nacional + curiosidade técnica. Altíssimo potencial de compartilhamento por arquitetos e entusiastas de decoração. Posiciona no segmento premium.</p>
+            <span class="impact-tag">Orgulho nacional + Autoridade de curadoria</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 09 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">09</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Stories Interativo — Semanal</span>
+          <div class="idea-title">Consultoria Rápida nos Stories</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Stories fixos semanais com a dinâmica: "Me manda a foto do seu projeto e eu te digo qual pedra combina". Resposta em vídeo personalizado nos Stories com a indicação técnica. Transforma a Cantaria em consultora, não apenas vendedora.</p>
+            <div class="hook-box">
+              <p>"Manda a foto do seu projeto nos Stories. Respondo qual pedra em 24h."</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Stories com caixinha de perguntas + Reels de resposta marcando o perfil de quem perguntou. Gera lead qualificado automaticamente — quem manda foto já está em processo de decisão de compra. O conteúdo de resposta vira Reels público que atrai mais público similar.</p>
+            <span class="impact-tag">Lead direto qualificado + Ciclo de aquisição orgânico</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEIA 10 -->
+    <div class="idea-card reveal" onclick="toggleIdea(this)">
+      <div class="idea-header">
+        <div class="idea-index">10</div>
+        <div class="idea-title-wrap">
+          <span class="idea-format-badge">Carrossel — Educativo Premium</span>
+          <div class="idea-title">O Ambiente em 3 Pedras</div>
+        </div>
+        <div class="idea-toggle">+</div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-content">
+          <div class="idea-block">
+            <div class="idea-block-label">Conceito</div>
+            <p class="idea-block-text">Texturas aparentemente opostas convivem em harmonia: madeira com pedra, metal com cimento. Mostrar como combinar 3 tipos de pedra diferentes num mesmo projeto de forma harmônica — o que separa uma reforma comum de um projeto de alto padrão.</p>
+            <div class="hook-box">
+              <p>"3 pedras. 1 ambiente. Isso é o que separa uma reforma comum de um projeto de alto padrão."</p>
+            </div>
+          </div>
+          <div class="idea-block">
+            <div class="idea-block-label">Formato & Impacto</div>
+            <p class="idea-block-text">Carrossel de 5 slides: slide 1 (ambiente final), slides 2–4 (cada pedra com close e função), slide 5 (combinação explicada visualmente). Conteúdo de alto valor prático para arquitetos e designers. Gera salvamentos massivos e posiciona a Cantaria como parceira criativa — não apenas fornecedora.</p>
+            <span class="impact-tag">Salvamentos pelo algoritmo + Parceria criativa B2B</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TABELA RESUMO -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-number">03</div>
+    <div class="section-title-wrap">
+      <span class="section-label">Visão Geral</span>
+      <h2 class="section-title">Tabela <em>Resumo</em></h2>
+    </div>
+  </div>
+
+  <div class="summary-table-wrap reveal">
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ideia</th>
+          <th>Formato</th>
+          <th>Objetivo Principal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>A Pedra Tem Alma</td>
+          <td><span class="format-pill">Reels Série</span></td>
+          <td>Autoridade + Emoção</td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td>Qual Pedra Você É?</td>
+          <td><span class="format-pill">Carrossel Quiz</span></td>
+          <td>Viralização + Compartilhamento</td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td>Erros de Especificação</td>
+          <td><span class="format-pill">Reels / Carrossel</span></td>
+          <td>Confiança técnica B2B</td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td>Pedra vs. Porcelanato</td>
+          <td><span class="format-pill">Reels Comparativo</span></td>
+          <td>Posicionamento premium</td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td>A Pedra no Ambiente</td>
+          <td><span class="format-pill">Reels Cinematográfico</span></td>
+          <td>Desejo + Aspiração</td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td>Beleza da Imperfeição</td>
+          <td><span class="format-pill">Carrossel Macro</span></td>
+          <td>Educação + Valor percebido</td>
+        </tr>
+        <tr>
+          <td>07</td>
+          <td>Bastidores da Cantaria</td>
+          <td><span class="format-pill">Reels Humanizado</span></td>
+          <td>Confiança + Marca</td>
+        </tr>
+        <tr>
+          <td>08</td>
+          <td>Pedras Brasileiras</td>
+          <td><span class="format-pill">Carrossel / Reels</span></td>
+          <td>Orgulho + Autoridade</td>
+        </tr>
+        <tr>
+          <td>09</td>
+          <td>Consultoria nos Stories</td>
+          <td><span class="format-pill">Stories Interativo</span></td>
+          <td>Lead direto qualificado</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>O Ambiente em 3 Pedras</td>
+          <td><span class="format-pill">Carrossel Educativo</span></td>
+          <td>Salvamentos + Parceria B2B</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NOTA ESTRATÉGICA -->
+  <div class="strategy-note reveal">
+    <span class="label">Nota Estratégica</span>
+    <p>O maior diferencial da Cantaria para 2026 é se posicionar não como loja de granito, mas como curadoria de materiais naturais para arquitetura de alto padrão em São Luís. Esse reposicionamento narrativo é o que vai separar o perfil da concorrência e atrair o público profissional como seguidores orgânicos — que naturalmente se tornam os maiores geradores de leads qualificados.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand">Cantaria Pedras e Granitos</div>
+  <div class="meta">
+    Estratégia desenvolvida por Triunfar Smart Consultoria<br>
+    São Luís — Maranhão · 2026
+  </div>
+</footer>
+
+<script>
+  // Toggle accordion
+  function toggleIdea(card) {
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.idea-card').forEach(c => c.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
